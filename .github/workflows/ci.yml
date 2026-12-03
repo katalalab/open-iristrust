@@ -38,6 +38,16 @@ jobs:
           toolchain: stable
       - run: sh scripts/fetch-model.sh
       - run: cargo test --locked --test onnx -- --ignored --nocapture
+  model-fetch-macos:
+    # scripts/fetch-model.sh のハッシュ検査を macOS（BSD 版のコマンド）でも確かめる。
+    # 1回目はダウンロードして検査、2回目は既にあるファイルを検査する分岐を通す。
+    name: Model fetch (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: command -v sha256sum shasum || true
+      - run: sh scripts/fetch-model.sh
+      - run: sh scripts/fetch-model.sh
   msrv:
     name: Rust 1.88 core
     runs-on: ubuntu-latest
